@@ -146,6 +146,189 @@
       .tg-widget { flex-direction: column; align-items: flex-start; gap: 16px; padding: 18px 20px; }
       .tg-action { width: 100%; text-align: center; }
     }
+
+    .more-details {
+      margin-bottom: 32px;
+      background-color: #171719;
+      border: 1px solid #2b2b2e;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .more-details:hover { border-color: #3f3f46; }
+    .more-summary {
+      list-style: none;
+      padding: 20px 26px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #f4f4f5;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .more-summary::-webkit-details-marker { display: none; }
+    .more-summary::after {
+      content: "↓";
+      color: #8e8e93;
+      font-size: 15px;
+      transition: transform 0.2s ease;
+    }
+    .more-details[open] .more-summary::after { transform: rotate(180deg); }
+    .more-content {
+      padding: 8px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border-top: 1px solid #2b2b2e;
+      padding-top: 24px;
+    }
+    .feature-card {
+      background-color: #1e1e20;
+      border: 1px solid #2b2b2e;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .shots-grid.single {
+      grid-template-columns: minmax(0, 320px);
+      justify-content: center;
+    }
+    .shots-grid img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #2b2b2e;
+      background-color: #101012;
+      display: block;
+    }
+    .feature-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #d4d4d8;
+    }
+    .feature-text strong {
+      color: #f4f4f5;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+    @media (max-width: 640px) {
+      .more-details { margin-bottom: 24px; }
+      .more-summary { padding: 16px 18px; font-size: 15px; }
+      .more-content { padding: 18px; gap: 18px; }
+      .feature-card { padding: 14px; }
+      .shots-grid { gap: 10px; margin-bottom: 12px; }
+      .shots-grid.single { grid-template-columns: minmax(0, 220px); }
+      .feature-text { font-size: 13.5px; }
+      .feature-text strong { font-size: 14.5px; }
+    }
+  
+    details.more-details {
+      margin-bottom: 32px;
+    }
+    details.more-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #171719;
+      border: 1px solid #2b2b2e;
+      border-radius: 16px;
+      padding: 18px 26px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #f4f4f5;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    details.more-details summary::-webkit-details-marker { display: none; }
+    details.more-details summary:hover {
+      border-color: #48484e;
+      background-color: #1c1c1f;
+    }
+    details.more-details[open] summary {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-color: transparent;
+    }
+    details.more-details summary .arrow {
+      color: #8e8e93;
+      transition: transform 0.2s ease;
+    }
+    details.more-details[open] summary .arrow {
+      transform: rotate(180deg);
+    }
+    .more-panel {
+      background-color: #171719;
+      border: 1px solid #2b2b2e;
+      border-top: none;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .feature-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .feature-block + .feature-block {
+      padding-top: 28px;
+      border-top: 1px solid #2b2b2e;
+    }
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .screens-grid.single {
+      grid-template-columns: minmax(0, 380px);
+      justify-content: center;
+    }
+    .screens-grid img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid #2b2b2e;
+      background-color: #101012;
+      object-fit: cover;
+    }
+    .feature-text {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #d4d4d8;
+    }
+    .feature-text strong {
+      display: block;
+      font-size: 17px;
+      color: #f4f4f5;
+      margin-bottom: 6px;
+    }
+    .feature-text ul {
+      padding-left: 20px;
+      color: #a1a1aa;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    @media (max-width: 640px) {
+      details.more-details { margin-bottom: 24px; }
+      details.more-details summary { padding: 15px 20px; font-size: 15px; }
+      .more-panel { padding: 20px 16px; gap: 24px; }
+      .screens-grid { gap: 10px; }
+      .screens-grid.single { grid-template-columns: minmax(0, 260px); }
+      .feature-text { font-size: 13.5px; }
+      .feature-text strong { font-size: 15px; }
+    }
   </style>
 </head>
 <body>
@@ -174,7 +357,73 @@
           Это некоммерческий продукт, использовать его можно абсолютно бесплатно. Однако проект можно будет поддержать донатом (если дойдут руки до привязки онлайн-кошелька, но мне лень).
         </p>
       </div>
-      <a href="https://t.me/tinkapla" + "t.me/tinkapla" target="_blank" rel="noopener noreferrer" class="tg-widget">
+            <details class="more-details">
+        <summary>
+          <span>Подробнее</span>
+          <span class="arrow">▾</span>
+        </summary>
+        <div class="more-panel">
+
+          <div class="feature-block">
+            <div class="screens-grid">
+              <img src="screen1.jpg" alt="Главный экран 1">
+              <img src="screen2.jpg" alt="Главный экран 2">
+            </div>
+            <div class="feature-text">
+              <strong>Главный экран:</strong>
+              <ul>
+                <li>Возможность устанавливать баннер через «Настройки → Кастомизация → Баннер».</li>
+                <li>Упорядоченные разделы «Избранное / Вся музыка». Избранное представлено в виде карточек.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="screens-grid">
+              <img src="screen3.jpg" alt="Экран плеера 1">
+              <img src="screen4.jpg" alt="Экран плеера 2">
+            </div>
+            <div class="feature-text">
+              <strong>Экран плеера:</strong>
+              <ul>
+                <li>Верхняя часть окрашивается в яркие цвета из обложки трека, всё остальное чёрное.</li>
+                <li>Чистый экран, «Очередь / Эквалайзер / Таймер / Текст / Редактировать» вынесены в меню справа сверху.</li>
+                <li>Текст ищется через LRCLIB (для этого нужен доступ в интернет), найденный текст сохраняется в память.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="screens-grid single">
+              <img src="screen5.jpg" alt="Эквалайзер">
+            </div>
+            <div class="feature-text">
+              <strong>Эквалайзер:</strong>
+              <ul>
+                <li>10 полос, от 31 Гц до 16 кГц, с различными пресетами. Диапазон от -12 до +12 дБ (рекомендую использовать от -6 до +6).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature-block">
+            <div class="screens-grid">
+              <img src="screen6.jpg" alt="Настройки кастомизации 1">
+              <img src="screen7.jpg" alt="Настройки кастомизации 2">
+            </div>
+            <div class="feature-text">
+              <strong>Настройки кастомизации:</strong>
+              <ul>
+                <li>Возможность устанавливать баннер на главной.</li>
+                <li>Возможность выбора акцентного цвета, включая собственный HEX-код, например <code>#121215</code>.</li>
+                <li>Возможность менять дизайн элементов.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </details>
+
+<a href="https://t.me/tinkapla" + "t.me/tinkapla" target="_blank" rel="noopener noreferrer" class="tg-widget">
         <div class="tg-left">
           <div class="tg-logo">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
