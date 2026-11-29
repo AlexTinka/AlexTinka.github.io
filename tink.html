@@ -5,12 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TinK - Проект</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: #161618;
       color: #f4f4f5;
@@ -21,7 +16,6 @@
       min-height: 100vh;
       padding: 32px;
     }
-
     .card {
       background-color: #1e1e20;
       border: 1px solid #2b2b2e;
@@ -30,7 +24,6 @@
       width: 100%;
       padding: 56px;
     }
-
     .back-link {
       display: inline-flex;
       align-items: center;
@@ -42,18 +35,13 @@
       margin-bottom: 32px;
       transition: color 0.2s ease;
     }
-
-    .back-link:hover {
-      color: #f4f4f5;
-    }
-
+    .back-link:hover { color: #f4f4f5; }
     .project-top {
       display: flex;
       align-items: center;
       gap: 24px;
       margin-bottom: 36px;
     }
-
     .project-icon {
       width: 84px;
       height: 84px;
@@ -62,7 +50,6 @@
       background-color: #101012;
       flex-shrink: 0;
     }
-
     .project-title-row {
       display: flex;
       align-items: center;
@@ -70,13 +57,11 @@
       gap: 12px;
       margin-bottom: 8px;
     }
-
     .project-title-row h1 {
       font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
-
     .badge {
       background-color: #27272a;
       color: #a1a1aa;
@@ -84,12 +69,7 @@
       padding: 4px 12px;
       border-radius: 999px;
     }
-
-    .subtitle {
-      font-size: 15px;
-      color: #8e8e93;
-    }
-
+    .subtitle { font-size: 15px; color: #8e8e93; }
     .section-title {
       font-size: 13px;
       font-weight: 600;
@@ -100,7 +80,6 @@
       border-bottom: 1px solid #2b2b2e;
       margin-bottom: 24px;
     }
-
     .description-box {
       background-color: #171719;
       border: 1px solid #2b2b2e;
@@ -114,23 +93,9 @@
       flex-direction: column;
       gap: 16px;
     }
-
-    .description-box strong {
-      color: #f4f4f5;
-      font-weight: 600;
-    }
-
-    .desc-divider {
-      height: 1px;
-      background-color: #2b2b2e;
-      margin: 4px 0;
-    }
-
-    .desc-note {
-      color: #a1a1aa;
-      font-size: 15px;
-    }
-
+    .description-box strong { color: #f4f4f5; font-weight: 600; }
+    .desc-divider { height: 1px; background-color: #2b2b2e; margin: 4px 0; }
+    .desc-note { color: #a1a1aa; font-size: 15px; }
     .tg-widget {
       display: flex;
       align-items: center;
@@ -143,19 +108,12 @@
       color: inherit;
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
-
     .tg-widget:hover {
       border-color: #24A1DE;
       background-color: #1b2228;
       transform: translateY(-2px);
     }
-
-    .tg-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
+    .tg-left { display: flex; align-items: center; gap: 18px; }
     .tg-logo {
       width: 48px;
       height: 48px;
@@ -167,18 +125,8 @@
       color: #24A1DE;
       flex-shrink: 0;
     }
-
-    .tg-info-title {
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .tg-info-sub {
-      font-size: 14px;
-      color: #8e8e93;
-    }
-
+    .tg-info-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+    .tg-info-sub { font-size: 14px; color: #8e8e93; }
     .tg-action {
       font-size: 14px;
       font-weight: 600;
@@ -187,7 +135,6 @@
       padding: 8px 16px;
       border-radius: 999px;
     }
-
     @media (max-width: 640px) {
       body { padding: 14px; align-items: flex-start; }
       .card { padding: 24px 20px; border-radius: 16px; }
@@ -202,10 +149,8 @@
   </style>
 </head>
 <body>
-
   <main class="card">
     <a href="index.html" class="back-link">← Назад к портфолио</a>
-
     <header class="project-top">
       <img src="project.jpg" alt="TinK" class="project-icon">
       <div>
@@ -216,32 +161,19 @@
         <p class="subtitle">Локальный плеер с акцентом на высокое качество звука</p>
       </div>
     </header>
-
     <section>
       <h2 class="section-title">О проекте</h2>
-      
       <div class="description-box">
-        <p>
-          Локальный плеер в стилистике минимализма с акцентом на высокое качество звука.
-        </p>
-        <p>
-          <strong>Дизайн:</strong> собственная дизайн-система <em>Muted Dark Minimal</em>. Можно самостоятельно выбирать акцентный цвет и дизайн элементов, а также только чёрная тема фона.
-        </p>
-        <p>
-          <strong>Звук:</strong> аудиодвижок <em>tinkaudio</em> (модифицированный miniaudio), ориентированный на высокое качество звука. Также имеется 10-полосный эквалайзер для тонкой настройки звука.
-        </p>
-        <p>
-          <strong>ЯП:</strong> C++, Kotlin, а также Dart.
-        </p>
-        
+        <p>Локальный плеер в стилистике минимализма с акцентом на высокое качество звука.</p>
+        <p><strong>Дизайн:</strong> собственная дизайн-система <em>Muted Dark Minimal</em>. Можно самостоятельно выбирать акцентный цвет и дизайн элементов, а также только чёрная тема фона.</p>
+        <p><strong>Звук:</strong> аудиодвижок <em>tinkaudio</em> (модифицированный miniaudio), ориентированный на высокое качество звука. Также имеется 10-полосный эквалайзер для тонкой настройки звука.</p>
+        <p><strong>ЯП:</strong> C++, Kotlin, а также Dart.</p>
         <div class="desc-divider"></div>
-        
         <p class="desc-note">
           Проект защищён лицензией <strong>TinK License</strong>, с которой можно ознакомиться в плеере.<br>
           Это некоммерческий продукт, использовать его можно абсолютно бесплатно. Однако проект можно будет поддержать донатом (если дойдут руки до привязки онлайн-кошелька, но мне лень).
         </p>
       </div>
-
       <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="tg-widget">
         <div class="tg-left">
           <div class="tg-logo">
@@ -258,6 +190,5 @@
       </a>
     </section>
   </main>
-
 </body>
 </html>
