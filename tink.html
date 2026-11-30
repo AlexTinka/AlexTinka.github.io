@@ -329,6 +329,34 @@
       .feature-text { font-size: 13.5px; }
       .feature-text strong { font-size: 15px; }
     }
+  
+    a, summary, button { -webkit-tap-highlight-color: transparent; }
+    .back-link:active { color: #f4f4f5; }
+    details.more-details summary:active { background-color: #252529; border-color: #52525b; }
+    .tg-widget:active { background-color: #222225; border-color: #52525b; }
+    .screens-grid img { cursor: zoom-in; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .screens-grid img:hover { border-color: #52525b; }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 12, 0.92);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+      backdrop-filter: blur(6px);
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 14px;
+      border: 1px solid #2b2b2e;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      object-fit: contain;
+    }
   </style>
 </head>
 <body>
@@ -439,5 +467,22 @@
       </a>
     </section>
   </main>
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="Просмотр скриншота" id="lightbox-img">
+  </div>
+  <script>
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".screens-grid img").forEach(img => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lb.classList.add("active");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("active"));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lb.classList.remove("active");
+    });
+  </script>
 </body>
 </html>
