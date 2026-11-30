@@ -45,7 +45,7 @@
     .tg-info-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
     .tg-info-sub { font-size: 14px; color: #8e8e93; }
     .tg-action { font-size: 14px; font-weight: 600; color: #24A1DE; background-color: rgba(36, 161, 222, 0.12); padding: 8px 16px; border-radius: 999px; }
-    .lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; background-color: rgba(10, 10, 12, 0.94); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 99999; overflow: hidden; touch-action: pinch-zoom; }
+    .lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; background-color: rgba(10, 10, 12, 0.94); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 99999; overflow: hidden; touch-action: none; }
     .lightbox.active { display: flex; }
     .lightbox-close {
       position: fixed;
@@ -166,7 +166,7 @@
   <script>
     document.getElementById("tg-link").href = "https://" + "t.me" + "/tinkapla";
     const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightbox-img"), lbClose = document.getElementById("lightbox-close"), mainCard = document.getElementById("main-card");
-    let scale = 1, isOpen = false, initialDist = 0, initialScale = 1;
+    let scale = 1, isOpen = false, initialDist = 0, initialScale = 1, isTouchDevice = false;
 
     function setOriginFromCoords(clientX, clientY) {
       const rect = lbImg.getBoundingClientRect();
@@ -224,10 +224,10 @@
       if (e.target === lb) closeLightbox(false);
     });
 
-    // На ПК: зум по клику; на тач-экранах одиночный тап не зумит
+    // На ПК: зум по клику (полностью отключено при касании пальцем)
     lbImg.addEventListener("click", e => {
       e.stopPropagation();
-      if (window.matchMedia("(pointer: coarse)").matches) return;
+      if (isTouchDevice) return;
       if (scale === 1) {
         setOriginFromCoords(e.clientX, e.clientY);
         scale = 2.2;
@@ -245,15 +245,15 @@
       applyZoom();
     }, { passive: false });
 
-    // На телефонах: зум двумя пальцами (pinch-to-zoom)
-    function getTouchDist(touches) {
-      return Math.hypot(
-        touches[0].clientX - touches[1].clientX,
-        touches[0].clientY - touches[1].clientY
-      );
+    // На телефонах: корректный зум двумя пальцами
+    function getTouchDist(t) {
+      const dx = t[0].clientX - t[1].clientX;
+      const dy = t[0].clientY - t[1].clientY;
+      return Math.hypot(dx, dy);
     }
 
     lb.addEventListener("touchstart", e => {
+      isTouchDevice = true;
       if (e.touches.length === 2) {
         e.preventDefault();
         initialDist = getTouchDist(e.touches);
