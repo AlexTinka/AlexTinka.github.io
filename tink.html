@@ -337,25 +337,61 @@
     .screens-grid img { cursor: zoom-in; transition: transform 0.2s ease, border-color 0.2s ease; }
     .screens-grid img:hover { border-color: #52525b; }
     .lightbox {
-      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 12, 0.92);
-      z-index: 9999;
+      background-color: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
       justify-content: center;
       align-items: center;
-      padding: 20px;
-      cursor: zoom-out;
-      backdrop-filter: blur(6px);
+      padding: 24px;
+      z-index: 9999;
+      overflow: hidden;
+      touch-action: none;
     }
-    .lightbox.active { display: flex; }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(39, 39, 42, 0.85);
+      border: 1px solid #3f3f46;
+      color: #f4f4f5;
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10001;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .lightbox-close:hover {
+      background-color: #52525b;
+      transform: scale(1.06);
+    }
     .lightbox img {
-      max-width: 95vw;
-      max-height: 92vh;
-      border-radius: 14px;
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 16px;
       border: 1px solid #2b2b2e;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-      object-fit: contain;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .lightbox img.zoomed {
+      cursor: grab;
+    }
+    .lightbox img.dragging {
+      cursor: grabbing;
+      transition: none;
     }
   </style>
 </head>
@@ -468,20 +504,119 @@
     </section>
   </main>
   <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
     <img src="" alt="Просмотр скриншота" id="lightbox-img">
   </div>
   <script>
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightbox-img");
+    const lbClose = document.getElementById("lightbox-close");
+    const mainCard = document.querySelector(".card");
+
+    let scale = 1;
+    let panX = 0, panY = 0;
+    let isDragging = false, startX = 0, startY = 0, moved = false;
+
+    function applyTransform() {
+      lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      lbImg.classList.toggle("zoomed", scale > 1);
+    }
+
+    function resetZoom() {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+    }
+
+    function openLightbox(src) {
+      resetZoom();
+      lbImg.src = src;
+      lb.classList.add("active");
+      document.body.style.overflow = "hidden";
+      mainCard.style.pointerEvents = "none";
+      history.pushState({ lightbox: true }, "");
+    }
+
+    function closeLightbox(fromPopState = false) {
+      if (!lb.classList.contains("active")) return;
+      lb.classList.remove("active");
+      document.body.style.overflow = "";
+      mainCard.style.pointerEvents = "";
+      resetZoom();
+      if (!fromPopState && history.state && history.state.lightbox) {
+        history.back();
+      }
+    }
+
     document.querySelectorAll(".screens-grid img").forEach(img => {
-      img.addEventListener("click", () => {
-        lbImg.src = img.src;
-        lb.classList.add("active");
+      img.addEventListener("click", e => {
+        e.stopPropagation();
+        openLightbox(img.src);
       });
     });
-    lb.addEventListener("click", () => lb.classList.remove("active"));
+
+    lbClose.addEventListener("click", e => {
+      e.stopPropagation();
+      closeLightbox(false);
+    });
+
+    lb.addEventListener("click", e => {
+      if (e.target === lb) closeLightbox(false);
+    });
+
+    // Зум по клику
+    lbImg.addEventListener("click", e => {
+      e.stopPropagation();
+      if (moved) return;
+      if (scale === 1) {
+        scale = 2;
+      } else {
+        resetZoom();
+      }
+      applyTransform();
+    });
+
+    // Зум колёсиком мыши
+    lb.addEventListener("wheel", e => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.35 : -0.35;
+      scale = Math.min(Math.max(1, scale + delta), 3.5);
+      if (scale === 1) { panX = 0; panY = 0; }
+      applyTransform();
+    }, { passive: false });
+
+    // Перетаскивание увеличенной картинки
+    lbImg.addEventListener("pointerdown", e => {
+      if (scale === 1) return;
+      isDragging = true;
+      moved = false;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+      lbImg.classList.add("dragging");
+      lbImg.setPointerCapture(e.pointerId);
+    });
+
+    lbImg.addEventListener("pointermove", e => {
+      if (!isDragging) return;
+      moved = true;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+
+    lbImg.addEventListener("pointerup", () => {
+      isDragging = false;
+      lbImg.classList.remove("dragging");
+      setTimeout(() => { moved = false; }, 50);
+    });
+
+    window.addEventListener("popstate", () => {
+      if (lb.classList.contains("active")) closeLightbox(true);
+    });
+
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") lb.classList.remove("active");
+      if (e.key === "Escape") closeLightbox(false);
     });
   </script>
 </body>
