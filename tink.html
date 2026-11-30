@@ -256,6 +256,7 @@
       isTouchDevice = true;
       if (e.touches.length === 2) {
         e.preventDefault();
+        lbImg.style.transition = "none";
         initialDist = getTouchDist(e.touches);
         initialScale = scale;
         const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
@@ -264,11 +265,13 @@
       }
     }, { passive: false });
 
+    lb.addEventListener("touchend", () => { lbImg.style.transition = ""; });
     lb.addEventListener("touchmove", e => {
       if (e.touches.length === 2) {
         e.preventDefault();
         const currentDist = getTouchDist(e.touches);
-        scale = Math.min(Math.max(1, initialScale * (currentDist / initialDist)), 4);
+        const ratio = Math.pow(currentDist / initialDist, 1.35);
+        scale = Math.min(Math.max(1, initialScale * ratio), 4.5);
         applyZoom();
       }
     }, { passive: false });
