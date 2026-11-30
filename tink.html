@@ -6,135 +6,51 @@
   <title>TinK - Проект</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: #161618;
-      color: #f4f4f5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 32px;
-    }
-    .card {
-      background-color: #1e1e20;
-      border: 1px solid #2b2b2e;
-      border-radius: 20px;
-      max-width: 980px;
-      width: 100%;
-      padding: 56px;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #8e8e93;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 32px;
-      transition: color 0.2s ease;
-    }
+    body { background-color: #161618; color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 32px; }
+    .card { background-color: #1e1e20; border: 1px solid #2b2b2e; border-radius: 20px; max-width: 980px; width: 100%; padding: 56px; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: #8e8e93; text-decoration: none; font-size: 14px; font-weight: 500; margin-bottom: 32px; transition: color 0.2s ease; }
     .back-link:hover { color: #f4f4f5; }
-    .project-top {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 36px;
-    }
-    .project-icon {
-      width: 84px;
-      height: 84px;
-      border-radius: 16px;
-      object-fit: cover;
-      background-color: #101012;
-      flex-shrink: 0;
-    }
-    .project-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-    .project-title-row h1 {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .badge {
-      background-color: #27272a;
-      color: #a1a1aa;
-      font-size: 13px;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
+    .project-top { display: flex; align-items: center; gap: 24px; margin-bottom: 36px; }
+    .project-icon { width: 84px; height: 84px; border-radius: 16px; object-fit: cover; background-color: #101012; flex-shrink: 0; }
+    .project-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+    .project-title-row h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+    .badge { background-color: #27272a; color: #a1a1aa; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
     .subtitle { font-size: 15px; color: #8e8e93; }
-    .section-title {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #71717a;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #2b2b2e;
-      margin-bottom: 24px;
-    }
-    .description-box {
-      background-color: #171719;
-      border: 1px solid #2b2b2e;
-      border-radius: 16px;
-      padding: 32px;
-      font-size: 16px;
-      line-height: 1.65;
-      color: #d4d4d8;
-      margin-bottom: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .section-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #71717a; padding-bottom: 16px; border-bottom: 1px solid #2b2b2e; margin-bottom: 24px; }
+    .description-box { background-color: #171719; border: 1px solid #2b2b2e; border-radius: 16px; padding: 32px; font-size: 16px; line-height: 1.65; color: #d4d4d8; margin-bottom: 24px; display: flex; flex-direction: column; gap: 16px; }
     .description-box strong { color: #f4f4f5; font-weight: 600; }
     .desc-divider { height: 1px; background-color: #2b2b2e; margin: 4px 0; }
     .desc-note { color: #a1a1aa; font-size: 15px; }
-    .tg-widget {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: #171719;
-      border: 1px solid #2b2b2e;
-      border-radius: 16px;
-      padding: 20px 26px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-    }
-    .tg-widget:hover {
-      border-color: #24A1DE;
-      background-color: #1b2228;
-      transform: translateY(-2px);
-    }
+    details.more-details { margin-bottom: 32px; }
+    details.more-details summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; background-color: #171719; border: 1px solid #2b2b2e; border-radius: 16px; padding: 18px 26px; font-size: 16px; font-weight: 600; color: #f4f4f5; transition: border-color 0.2s ease, background-color 0.2s ease; }
+    details.more-details summary::-webkit-details-marker { display: none; }
+    details.more-details summary:hover { border-color: #48484e; background-color: #1c1c1f; }
+    details.more-details[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; }
+    details.more-details summary .arrow { color: #8e8e93; transition: transform 0.2s ease; }
+    details.more-details[open] summary .arrow { transform: rotate(180deg); }
+    .more-panel { background-color: #171719; border: 1px solid #2b2b2e; border-top: none; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 32px; }
+    .feature-block { display: flex; flex-direction: column; gap: 16px; }
+    .feature-block + .feature-block { padding-top: 28px; border-top: 1px solid #2b2b2e; }
+    .screens-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .screens-grid.single { grid-template-columns: minmax(0, 380px); justify-content: center; }
+    .screens-grid img { width: 100%; height: auto; border-radius: 14px; border: 1px solid #2b2b2e; background-color: #101012; object-fit: cover; cursor: zoom-in; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .screens-grid img:hover { border-color: #48484e; transform: scale(1.01); }
+    .feature-text { font-size: 15.5px; line-height: 1.65; color: #d4d4d8; }
+    .feature-text strong { display: block; font-size: 17px; color: #f4f4f5; margin-bottom: 6px; }
+    .feature-text ul { padding-left: 20px; color: #a1a1aa; display: flex; flex-direction: column; gap: 6px; }
+    .tg-widget { display: flex; align-items: center; justify-content: space-between; background-color: #171719; border: 1px solid #2b2b2e; border-radius: 16px; padding: 20px 26px; text-decoration: none; color: inherit; transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
+    .tg-widget:hover { border-color: #24A1DE; background-color: #1b2228; transform: translateY(-2px); }
     .tg-left { display: flex; align-items: center; gap: 18px; }
-    .tg-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background-color: rgba(36, 161, 222, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #24A1DE;
-      flex-shrink: 0;
-    }
+    .tg-logo { width: 48px; height: 48px; border-radius: 12px; background-color: rgba(36, 161, 222, 0.12); display: flex; align-items: center; justify-content: center; color: #24A1DE; flex-shrink: 0; }
     .tg-info-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
     .tg-info-sub { font-size: 14px; color: #8e8e93; }
-    .tg-action {
-      font-size: 14px;
-      font-weight: 600;
-      color: #24A1DE;
-      background-color: rgba(36, 161, 222, 0.12);
-      padding: 8px 16px;
-      border-radius: 999px;
-    }
+    .tg-action { font-size: 14px; font-weight: 600; color: #24A1DE; background-color: rgba(36, 161, 222, 0.12); padding: 8px 16px; border-radius: 999px; }
+    .lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; background-color: rgba(10, 10, 12, 0.94); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 99999; overflow: hidden; touch-action: none; }
+    .lightbox.active { display: flex; }
+    .lightbox-close { position: fixed; top: 20px; right: 22px; width: 44px; height: 44px; border-radius: 50%; background-color: rgba(39, 39, 42, 0.9); border: 1px solid #3f3f46; color: #f4f4f5; font-size: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100001; }
+    .lightbox img { max-width: 92vw; max-height: 88dvh; border-radius: 16px; border: 1px solid #2b2b2e; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75); cursor: zoom-in; transition: transform 0.2s ease; user-select: none; -webkit-user-drag: none; }
+    .lightbox img.zoomed { cursor: grab; }
+    .lightbox img.dragging { cursor: grabbing; transition: none; }
     @media (max-width: 640px) {
       body { padding: 14px; align-items: flex-start; }
       .card { padding: 24px 20px; border-radius: 16px; }
@@ -142,185 +58,7 @@
       .project-top { flex-direction: column; text-align: center; gap: 16px; margin-bottom: 24px; }
       .project-title-row { justify-content: center; }
       .project-title-row h1 { font-size: 26px; }
-      .description-box { padding: 20px; font-size: 15px; margin-bottom: 24px; }
-      .tg-widget { flex-direction: column; align-items: flex-start; gap: 16px; padding: 18px 20px; }
-      .tg-action { width: 100%; text-align: center; }
-    }
-
-    .more-details {
-      margin-bottom: 32px;
-      background-color: #171719;
-      border: 1px solid #2b2b2e;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-    .more-details:hover { border-color: #3f3f46; }
-    .more-summary {
-      list-style: none;
-      padding: 20px 26px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #f4f4f5;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-    .more-summary::-webkit-details-marker { display: none; }
-    .more-summary::after {
-      content: "↓";
-      color: #8e8e93;
-      font-size: 15px;
-      transition: transform 0.2s ease;
-    }
-    .more-details[open] .more-summary::after { transform: rotate(180deg); }
-    .more-content {
-      padding: 8px 26px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      border-top: 1px solid #2b2b2e;
-      padding-top: 24px;
-    }
-    .feature-card {
-      background-color: #1e1e20;
-      border: 1px solid #2b2b2e;
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .shots-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .shots-grid.single {
-      grid-template-columns: minmax(0, 320px);
-      justify-content: center;
-    }
-    .shots-grid img {
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      border: 1px solid #2b2b2e;
-      background-color: #101012;
-      display: block;
-    }
-    .feature-text {
-      font-size: 15px;
-      line-height: 1.6;
-      color: #d4d4d8;
-    }
-    .feature-text strong {
-      color: #f4f4f5;
-      display: block;
-      margin-bottom: 4px;
-      font-size: 16px;
-    }
-    @media (max-width: 640px) {
-      .more-details { margin-bottom: 24px; }
-      .more-summary { padding: 16px 18px; font-size: 15px; }
-      .more-content { padding: 18px; gap: 18px; }
-      .feature-card { padding: 14px; }
-      .shots-grid { gap: 10px; margin-bottom: 12px; }
-      .shots-grid.single { grid-template-columns: minmax(0, 220px); }
-      .feature-text { font-size: 13.5px; }
-      .feature-text strong { font-size: 14.5px; }
-    }
-  
-    details.more-details {
-      margin-bottom: 32px;
-    }
-    details.more-details summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: #171719;
-      border: 1px solid #2b2b2e;
-      border-radius: 16px;
-      padding: 18px 26px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #f4f4f5;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-    details.more-details summary::-webkit-details-marker { display: none; }
-    details.more-details summary:hover {
-      border-color: #48484e;
-      background-color: #1c1c1f;
-    }
-    details.more-details[open] summary {
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-      border-bottom-color: transparent;
-    }
-    details.more-details summary .arrow {
-      color: #8e8e93;
-      transition: transform 0.2s ease;
-    }
-    details.more-details[open] summary .arrow {
-      transform: rotate(180deg);
-    }
-    .more-panel {
-      background-color: #171719;
-      border: 1px solid #2b2b2e;
-      border-top: none;
-      border-bottom-left-radius: 16px;
-      border-bottom-right-radius: 16px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-    .feature-block {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .feature-block + .feature-block {
-      padding-top: 28px;
-      border-top: 1px solid #2b2b2e;
-    }
-    .screens-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .screens-grid.single {
-      grid-template-columns: minmax(0, 380px);
-      justify-content: center;
-    }
-    .screens-grid img {
-      width: 100%;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid #2b2b2e;
-      background-color: #101012;
-      object-fit: cover;
-    }
-    .feature-text {
-      font-size: 15.5px;
-      line-height: 1.65;
-      color: #d4d4d8;
-    }
-    .feature-text strong {
-      display: block;
-      font-size: 17px;
-      color: #f4f4f5;
-      margin-bottom: 6px;
-    }
-    .feature-text ul {
-      padding-left: 20px;
-      color: #a1a1aa;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    @media (max-width: 640px) {
+      .description-box { padding: 20px; font-size: 15px; margin-bottom: 20px; }
       details.more-details { margin-bottom: 24px; }
       details.more-details summary { padding: 15px 20px; font-size: 15px; }
       .more-panel { padding: 20px 16px; gap: 24px; }
@@ -328,83 +66,18 @@
       .screens-grid.single { grid-template-columns: minmax(0, 260px); }
       .feature-text { font-size: 13.5px; }
       .feature-text strong { font-size: 15px; }
-    }
-  
-    a, summary, button { -webkit-tap-highlight-color: transparent; }
-    .back-link:active { color: #f4f4f5; }
-    details.more-details summary:active { background-color: #252529; border-color: #52525b; }
-    .tg-widget:active { background-color: #222225; border-color: #52525b; }
-    .screens-grid img { cursor: zoom-in; transition: transform 0.2s ease, border-color 0.2s ease; }
-    .screens-grid img:hover { border-color: #52525b; }
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(10, 10, 12, 0.92);
-      backdrop-filter: blur(8px);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      z-index: 9999;
-      overflow: hidden;
-      touch-action: none;
-    }
-    .lightbox.active {
-      display: flex;
-    }
-    .lightbox-close {
-      position: fixed;
-      top: 20px;
-      right: 24px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background-color: rgba(39, 39, 42, 0.85);
-      border: 1px solid #3f3f46;
-      color: #f4f4f5;
-      font-size: 22px;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 10001;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-    .lightbox-close:hover {
-      background-color: #52525b;
-      transform: scale(1.06);
-    }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      border-radius: 16px;
-      border: 1px solid #2b2b2e;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
-      cursor: zoom-in;
-      transition: transform 0.2s ease;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-    .lightbox img.zoomed {
-      cursor: grab;
-    }
-    .lightbox img.dragging {
-      cursor: grabbing;
-      transition: none;
+      .tg-widget { flex-direction: column; align-items: flex-start; gap: 16px; padding: 18px 20px; }
+      .tg-action { width: 100%; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
+  <main class="card" id="main-card">
     <a href="index.html" class="back-link">← Назад к портфолио</a>
     <header class="project-top">
       <img src="project.jpg" alt="TinK" class="project-icon">
       <div>
-        <div class="project-title-row">
-          <h1>TinK</h1>
-          <span class="badge">Muted Dark Minimal • Lossless Audio</span>
-        </div>
+        <div class="project-title-row"><h1>TinK</h1><span class="badge">Muted Dark Minimal • Lossless Audio</span></div>
         <p class="subtitle">Локальный плеер с акцентом на высокое качество звука</p>
       </div>
     </header>
@@ -416,208 +89,65 @@
         <p><strong>Звук:</strong> аудиодвижок <em>tinkaudio</em> (модифицированный miniaudio), ориентированный на высокое качество звука. Также имеется 10-полосный эквалайзер для тонкой настройки звука.</p>
         <p><strong>ЯП:</strong> C++, Kotlin, а также Dart.</p>
         <div class="desc-divider"></div>
-        <p class="desc-note">
-          Проект защищён лицензией <strong>TinK License</strong>, с которой можно ознакомиться в плеере.<br>
-          Это некоммерческий продукт, использовать его можно абсолютно бесплатно. Однако проект можно будет поддержать донатом (если дойдут руки до привязки онлайн-кошелька, но мне лень).
-        </p>
+        <p class="desc-note">Проект защищён лицензией <strong>TinK License</strong>, с которой можно ознакомиться в плеере.<br>Это некоммерческий продукт, использовать его можно абсолютно бесплатно. Однако проект можно будет поддержать донатом (если дойдут руки до привязки онлайн-кошелька, но мне лень).</p>
       </div>
-            <details class="more-details">
-        <summary>
-          <span>Подробнее</span>
-          <span class="arrow">▾</span>
-        </summary>
+      <details class="more-details">
+        <summary><span>Подробнее</span><span class="arrow">▾</span></summary>
         <div class="more-panel">
-
           <div class="feature-block">
-            <div class="screens-grid">
-              <img src="screen1.jpg" alt="Главный экран 1">
-              <img src="screen2.jpg" alt="Главный экран 2">
-            </div>
-            <div class="feature-text">
-              <strong>Главный экран:</strong>
-              <ul>
-                <li>Возможность устанавливать баннер через «Настройки → Кастомизация → Баннер».</li>
-                <li>Упорядоченные разделы «Избранное / Вся музыка». Избранное представлено в виде карточек.</li>
-              </ul>
-            </div>
+            <div class="screens-grid"><img src="screen1.jpg" alt="Главный экран 1"><img src="screen2.jpg" alt="Главный экран 2"></div>
+            <div class="feature-text"><strong>Главный экран:</strong><ul><li>Возможность устанавливать баннер через «Настройки → Кастомизация → Баннер».</li><li>Упорядоченные разделы «Избранное / Вся музыка». Избранное представлено в виде карточек.</li></ul></div>
           </div>
-
           <div class="feature-block">
-            <div class="screens-grid">
-              <img src="screen3.jpg" alt="Экран плеера 1">
-              <img src="screen4.jpg" alt="Экран плеера 2">
-            </div>
-            <div class="feature-text">
-              <strong>Экран плеера:</strong>
-              <ul>
-                <li>Верхняя часть окрашивается в яркие цвета из обложки трека, всё остальное чёрное.</li>
-                <li>Чистый экран, «Очередь / Эквалайзер / Таймер / Текст / Редактировать» вынесены в меню справа сверху.</li>
-                <li>Текст ищется через LRCLIB (для этого нужен доступ в интернет), найденный текст сохраняется в память.</li>
-              </ul>
-            </div>
+            <div class="screens-grid"><img src="screen3.jpg" alt="Экран плеера 1"><img src="screen4.jpg" alt="Экран плеера 2"></div>
+            <div class="feature-text"><strong>Экран плеера:</strong><ul><li>Верхняя часть окрашивается в яркие цвета из обложки трека, всё остальное чёрное.</li><li>Чистый экран, «Очередь / Эквалайзер / Таймер / Текст / Редактировать» вынесены в меню справа сверху.</li><li>Текст ищется через LRCLIB (для этого нужен доступ в интернет), найденный текст сохраняется в память.</li></ul></div>
           </div>
-
           <div class="feature-block">
-            <div class="screens-grid single">
-              <img src="screen5.jpg" alt="Эквалайзер">
-            </div>
-            <div class="feature-text">
-              <strong>Эквалайзер:</strong>
-              <ul>
-                <li>10 полос, от 31 Гц до 16 кГц, с различными пресетами. Диапазон от -12 до +12 дБ (рекомендую использовать от -6 до +6).</li>
-              </ul>
-            </div>
+            <div class="screens-grid single"><img src="screen5.jpg" alt="Эквалайзер"></div>
+            <div class="feature-text"><strong>Эквалайзер:</strong><ul><li>10 полос, от 31 Гц до 16 кГц, с различными пресетами. Диапазон от -12 до +12 дБ (рекомендую использовать от -6 до +6).</li></ul></div>
           </div>
-
           <div class="feature-block">
-            <div class="screens-grid">
-              <img src="screen6.jpg" alt="Настройки кастомизации 1">
-              <img src="screen7.jpg" alt="Настройки кастомизации 2">
-            </div>
-            <div class="feature-text">
-              <strong>Настройки кастомизации:</strong>
-              <ul>
-                <li>Возможность устанавливать баннер на главной.</li>
-                <li>Возможность выбора акцентного цвета, включая собственный HEX-код, например <code>#121215</code>.</li>
-                <li>Возможность менять дизайн элементов.</li>
-              </ul>
-            </div>
+            <div class="screens-grid"><img src="screen6.jpg" alt="Настройки кастомизации 1"><img src="screen7.jpg" alt="Настройки кастомизации 2"></div>
+            <div class="feature-text"><strong>Настройки кастомизации:</strong><ul><li>Возможность устанавливать баннер на главной.</li><li>Возможность выбора акцентного цвета, включая собственный HEX-код, например <code>121215</code>.</li><li>Возможность менять дизайн элементов.</li></ul></div>
           </div>
-
         </div>
       </details>
-
-<a href="https://t.me/tinkapla" + "t.me/tinkapla" target="_blank" rel="noopener noreferrer" class="tg-widget">
+      <a href="#" id="tg-link" target="_blank" rel="noopener noreferrer" class="tg-widget">
         <div class="tg-left">
-          <div class="tg-logo">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="tg-info-title">TinK player</div>
-            <div class="tg-info-sub">@tinkapla • Канал проекта в Telegram</div>
-          </div>
+          <div class="tg-logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+          <div><div class="tg-info-title">TinK player</div><div class="tg-info-sub">@tinkapla • Канал проекта в Telegram</div></div>
         </div>
         <span class="tg-action">Открыть →</span>
       </a>
     </section>
   </main>
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button>
-    <img src="" alt="Просмотр скриншота" id="lightbox-img">
-  </div>
+  <div class="lightbox" id="lightbox"><button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">✕</button><img src="" alt="Просмотр скриншота" id="lightbox-img"></div>
   <script>
-    const lb = document.getElementById("lightbox");
-    const lbImg = document.getElementById("lightbox-img");
-    const lbClose = document.getElementById("lightbox-close");
-    const mainCard = document.querySelector(".card");
-
-    let scale = 1;
-    let panX = 0, panY = 0;
-    let isDragging = false, startX = 0, startY = 0, moved = false;
-
-    function applyTransform() {
-      lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
-      lbImg.classList.toggle("zoomed", scale > 1);
-    }
-
-    function resetZoom() {
-      scale = 1;
-      panX = 0;
-      panY = 0;
-      applyTransform();
-    }
-
+    document.getElementById("tg-link").href = "https://" + "t.me" + "/tinkapla";
+    const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightbox-img"), lbClose = document.getElementById("lightbox-close"), mainCard = document.getElementById("main-card");
+    let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0, moved = false, isOpen = false;
+    function applyTransform() { lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`; lbImg.classList.toggle("zoomed", scale > 1); }
+    function resetZoom() { scale = 1; panX = 0; panY = 0; applyTransform(); }
     function openLightbox(src) {
-      resetZoom();
-      lbImg.src = src;
-      lb.classList.add("active");
-      document.body.style.overflow = "hidden";
-      mainCard.style.pointerEvents = "none";
-      history.pushState({ lightbox: true }, "");
+      if (isOpen) return; isOpen = true; resetZoom(); lbImg.src = src; lb.classList.add("active");
+      document.body.style.overflow = "hidden"; mainCard.setAttribute("inert", "");
+      history.pushState({ lightboxOpen: true }, "", "#preview");
     }
-
-    function closeLightbox(fromPopState = false) {
-      if (!lb.classList.contains("active")) return;
-      lb.classList.remove("active");
-      document.body.style.overflow = "";
-      mainCard.style.pointerEvents = "";
-      resetZoom();
-      if (!fromPopState && history.state && history.state.lightbox) {
-        history.back();
-      }
+    function closeLightbox(fromPopState) {
+      if (!isOpen) return; isOpen = false; lb.classList.remove("active");
+      document.body.style.overflow = ""; mainCard.removeAttribute("inert"); resetZoom();
+      if (!fromPopState && window.location.hash === "#preview") history.back();
     }
-
-    document.querySelectorAll(".screens-grid img").forEach(img => {
-      img.addEventListener("click", e => {
-        e.stopPropagation();
-        openLightbox(img.src);
-      });
-    });
-
-    lbClose.addEventListener("click", e => {
-      e.stopPropagation();
-      closeLightbox(false);
-    });
-
-    lb.addEventListener("click", e => {
-      if (e.target === lb) closeLightbox(false);
-    });
-
-    // Зум по клику
-    lbImg.addEventListener("click", e => {
-      e.stopPropagation();
-      if (moved) return;
-      if (scale === 1) {
-        scale = 2;
-      } else {
-        resetZoom();
-      }
-      applyTransform();
-    });
-
-    // Зум колёсиком мыши
-    lb.addEventListener("wheel", e => {
-      e.preventDefault();
-      const delta = e.deltaY < 0 ? 0.35 : -0.35;
-      scale = Math.min(Math.max(1, scale + delta), 3.5);
-      if (scale === 1) { panX = 0; panY = 0; }
-      applyTransform();
-    }, { passive: false });
-
-    // Перетаскивание увеличенной картинки
-    lbImg.addEventListener("pointerdown", e => {
-      if (scale === 1) return;
-      isDragging = true;
-      moved = false;
-      startX = e.clientX - panX;
-      startY = e.clientY - panY;
-      lbImg.classList.add("dragging");
-      lbImg.setPointerCapture(e.pointerId);
-    });
-
-    lbImg.addEventListener("pointermove", e => {
-      if (!isDragging) return;
-      moved = true;
-      panX = e.clientX - startX;
-      panY = e.clientY - startY;
-      applyTransform();
-    });
-
-    lbImg.addEventListener("pointerup", () => {
-      isDragging = false;
-      lbImg.classList.remove("dragging");
-      setTimeout(() => { moved = false; }, 50);
-    });
-
-    window.addEventListener("popstate", () => {
-      if (lb.classList.contains("active")) closeLightbox(true);
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeLightbox(false);
-    });
+    document.querySelectorAll(".screens-grid img").forEach(img => img.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); openLightbox(img.src); }));
+    lbClose.addEventListener("click", e => { e.stopPropagation(); closeLightbox(false); });
+    lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(false); });
+    lbImg.addEventListener("click", e => { e.stopPropagation(); if (moved) return; scale = scale === 1 ? 2 : 1; if (scale === 1) { panX = 0; panY = 0; } applyTransform(); });
+    lb.addEventListener("wheel", e => { e.preventDefault(); scale = Math.min(Math.max(1, scale + (e.deltaY < 0 ? 0.35 : -0.35)), 3.5); if (scale === 1) { panX = 0; panY = 0; } applyTransform(); }, { passive: false });
+    lbImg.addEventListener("pointerdown", e => { if (scale === 1) return; isDragging = true; moved = false; startX = e.clientX - panX; startY = e.clientY - panY; lbImg.classList.add("dragging"); lbImg.setPointerCapture(e.pointerId); });
+    lbImg.addEventListener("pointermove", e => { if (!isDragging) return; moved = true; panX = e.clientX - startX; panY = e.clientY - startY; applyTransform(); });
+    lbImg.addEventListener("pointerup", () => { isDragging = false; lbImg.classList.remove("dragging"); setTimeout(() => { moved = false; }, 50); });
+    window.addEventListener("popstate", () => { if (isOpen) closeLightbox(true); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen) closeLightbox(false); });
   </script>
 </body>
 </html>
