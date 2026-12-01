@@ -3,14 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alex Tinka - Портфолио</title>
+  <title>Alex Tinka</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: #161618;
       color: #f4f4f5;
@@ -21,7 +16,6 @@
       min-height: 100vh;
       padding: 32px;
     }
-
     .card {
       background-color: #1e1e20;
       border: 1px solid #2b2b2e;
@@ -30,14 +24,12 @@
       width: 100%;
       padding: 56px;
     }
-
     .profile {
       display: flex;
       align-items: center;
       gap: 28px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
-
     .avatar {
       width: 96px;
       height: 96px;
@@ -46,39 +38,27 @@
       background-color: #2c2c30;
       flex-shrink: 0;
     }
-
     .profile-info h1 {
       font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 4px;
     }
-
     .profile-brand {
       font-size: 16px;
       font-weight: 500;
       color: #8e8e93;
-      margin-bottom: 10px;
     }
-
-    .profile-bio {
-      font-size: 15px;
-      line-height: 1.5;
-      color: #a1a1aa;
-      max-width: 600px;
-    }
-
-    .quote {
+    .bio-box {
       background-color: #171719;
       border-left: 4px solid #f59e0b;
       border-radius: 8px;
-      padding: 22px 28px;
-      font-style: italic;
-      font-size: 16px;
+      padding: 20px 26px;
+      font-size: 15.5px;
+      line-height: 1.55;
       color: #d4d4d8;
       margin-bottom: 44px;
     }
-
     .section-title {
       font-size: 13px;
       font-weight: 600;
@@ -89,7 +69,6 @@
       border-bottom: 1px solid #2b2b2e;
       margin-bottom: 24px;
     }
-
     .project {
       display: flex;
       align-items: flex-start;
@@ -102,12 +81,10 @@
       color: inherit;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
-
     .project:hover {
       border-color: #48484e;
       transform: translateY(-2px);
     }
-
     .project-icon {
       width: 76px;
       height: 76px;
@@ -116,7 +93,6 @@
       background-color: #101012;
       flex-shrink: 0;
     }
-
     .project-header {
       display: flex;
       align-items: center;
@@ -124,12 +100,7 @@
       gap: 12px;
       margin-bottom: 10px;
     }
-
-    .project-title {
-      font-size: 20px;
-      font-weight: 700;
-    }
-
+    .project-title { font-size: 20px; font-weight: 700; }
     .badge {
       background-color: #27272a;
       color: #a1a1aa;
@@ -137,57 +108,48 @@
       padding: 4px 12px;
       border-radius: 999px;
     }
-
-    .project-desc {
-      font-size: 16px;
+    .project-desc { font-size: 16px; line-height: 1.5; color: #a1a1aa; }
+    .disclaimer {
+      margin-top: 28px;
+      font-size: 13.5px;
       line-height: 1.5;
-      color: #a1a1aa;
+      color: #71717a;
     }
-
-    /* Пропорционально уменьшенная 16:9 карточка для мобильных */
-    @media (max-width: 768px) {
-      body { padding: 10px; }
-      .card { padding: 18px 16px; border-radius: 12px; }
-      .profile { gap: 12px; margin-bottom: 14px; }
-      .avatar { width: 42px; height: 42px; }
-      .profile-info h1 { font-size: 16px; margin-bottom: 1px; }
-      .profile-brand { font-size: 10.5px; margin-bottom: 3px; }
-      .profile-bio { font-size: 10px; line-height: 1.3; }
-      .quote { padding: 8px 12px; border-left-width: 2.5px; border-radius: 5px; font-size: 10px; margin-bottom: 16px; }
-      .section-title { font-size: 8.5px; padding-bottom: 6px; margin-bottom: 10px; }
-      .project { gap: 12px; padding: 12px; border-radius: 10px; }
-      .project-icon { width: 38px; height: 38px; border-radius: 8px; }
-      .project-header { gap: 6px; margin-bottom: 3px; }
-      .project-title { font-size: 13px; }
-      .badge { font-size: 8.5px; padding: 2px 6px; }
-      .project-desc { font-size: 10px; line-height: 1.35; }
+    @media (max-width: 640px) {
+      body { padding: 14px; }
+      .card { padding: 22px 18px; border-radius: 14px; }
+      .profile { gap: 14px; margin-bottom: 18px; }
+      .avatar { width: 52px; height: 52px; }
+      .profile-info h1 { font-size: 19px; margin-bottom: 2px; }
+      .profile-brand { font-size: 12px; }
+      .bio-box { padding: 12px 14px; border-left-width: 3px; border-radius: 6px; font-size: 12px; margin-bottom: 22px; }
+      .section-title { font-size: 10px; padding-bottom: 8px; margin-bottom: 12px; }
+      .project { gap: 12px; padding: 14px; border-radius: 12px; }
+      .project-icon { width: 44px; height: 44px; border-radius: 9px; }
+      .project-header { gap: 6px; margin-bottom: 4px; }
+      .project-title { font-size: 14.5px; }
+      .badge { font-size: 10px; padding: 2px 7px; }
+      .project-desc { font-size: 11.5px; line-height: 1.4; }
+      .disclaimer { margin-top: 16px; font-size: 11px; line-height: 1.45; }
     }
-  
-    a, button { -webkit-tap-highlight-color: transparent; }
-    .project:active { background-color: #222225; border-color: #52525b; }
   </style>
 </head>
 <body>
-
   <main class="card">
     <header class="profile">
       <img src="avatar.jpg" alt="Alex Tinka" class="avatar">
       <div class="profile-info">
         <h1>Alex Tinka</h1>
         <p class="profile-brand">TinKa Works</p>
-        <p class="profile-bio">
-          Flutter разработчик, собираю проекты для 64-битных устройств (arm64-v8a) на базе ОС Android
-        </p>
       </div>
     </header>
 
-    <blockquote class="quote">
-      "Some dreams never reach the horizon, yet change the sky."
-    </blockquote>
+    <div class="bio-box">
+      Делаю Android приложения для души. Поддержка только arm64-v8a (это практически все современные Android телефоны)
+    </div>
 
     <section>
       <h2 class="section-title">Проекты</h2>
-      
       <a href="tink.html" class="project">
         <img src="project.jpg" alt="TinK" class="project-icon">
         <div>
@@ -201,7 +163,10 @@
         </div>
       </a>
     </section>
-  </main>
 
+    <p class="disclaimer">
+      Это проекты для себя, но я выкладываю их в открытый доступ. Я не гарантирую безотказную работу на любом устройстве
+    </p>
+  </main>
 </body>
 </html>
